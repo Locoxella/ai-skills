@@ -23,7 +23,12 @@ Depends on Core Directives: [AGENTS.md (`#p1`)](../../AGENTS.md#p1)
    ```bash
    ./scripts/generate-gitignore.sh <tech1> [tech2 ...] -o .gitignore
    ```
-   - Helper script: [generate-gitignore.sh](./scripts/generate-gitignore.sh)
+   ```powershell
+   # Windows PowerShell
+   .\scripts\generate-gitignore.ps1 <tech1> [tech2 ...] -Output .gitignore
+   ```
+   - POSIX helper: [generate-gitignore.sh](./scripts/generate-gitignore.sh)
+   - Windows helper: [generate-gitignore.ps1](./scripts/generate-gitignore.ps1)
 4. Audit `git status` to confirm untracked OS/IDE/env artifacts (`*.code-workspace`, `.log`, `.tfplan`) are filtered; remove obsolete custom rules.
 5. Untrack any previously committed files that belong in `.gitignore` without deleting them from disk:
    ```bash
