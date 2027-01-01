@@ -12,9 +12,9 @@ Depends on Core Directives: [AGENTS.md (`#p0`)](../../AGENTS.md#p0) | [AGENTS.md
 
 ## Procedure
 
-1. **Locate Central Repository**: Resolve via symlink (`readlink -f`), `$AI_SKILLS_DIR`, or a repository containing `AGENTS.md` with `"Agent Directives: AI Skills Library"`.
+1. **Locate Central Repository**: Resolve via symlink (`readlink -f`), `$AI_SKILLS_DIR` (`$env:AI_SKILLS_DIR` on Windows), or a repository containing `AGENTS.md` with `"Agent Directives: AI Skills Library"`.
 2. **Sanitize & Generalize**: Strip all project secrets, tokens, private IPs, and user-specific credentials (`<API_KEY>`, `<HOST_IP>`, `<GITEA_HOST>`, `${ENV_VAR}` placeholders only) per [AGENTS.md `#p0`](../../AGENTS.md#p0). Ensure `kebab-case` folder naming, `WHEN:` / `WHEN NOT:` frontmatter descriptions, and repository-relative Markdown links.
-3. **Sync Files**: Copy the skill directory (`SKILL.md`, `references/`, `scripts/`, `examples/`) into `skills/<skill-name>/` and keep `~/.gemini/config/skills/<skill-name>/` synchronized.
+3. **Sync Files**: Copy the skill directory (`SKILL.md`, `references/`, `scripts/`, `examples/`) into `skills/<skill-name>/` and keep `~/.gemini/config/skills/<skill-name>/` (`%USERPROFILE%\.gemini\config\skills\<skill-name>\` on Windows) synchronized.
 4. **Run Quality Gate & Catalog Refresh**:
    ```bash
    python3 scripts/validate-skills.py
